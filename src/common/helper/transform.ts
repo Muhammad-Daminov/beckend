@@ -1,0 +1,11 @@
+import { Transform } from 'class-transformer';
+
+export const ToBoolean = () =>
+  Transform(({ value }) => {
+    if (value === 'true' || value === true) return true;
+    if (value === 'false' || value === false) return false;
+    return value;
+  });
+
+export const Trim = () =>
+  Transform(({ value }) => (typeof value === 'string' ? value.trim() : value));

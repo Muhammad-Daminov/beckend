@@ -1,0 +1,57 @@
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  ParseIntPipe,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
+import { ApiTags } from '@nestjs/swagger';
+import { AuthGuard } from '../../common/guard/jwt-auth.guard';
+import { RolesGuard } from '../../common/guard/roles.guard';
+import { PermissionGuard } from '../../common/guard/permission.guard';
+import { RequirePermission } from '../../common/decorator/permission.decorator';
+import { PERMISSIONS } from '../../common/helper/permissions';
+import { ApiAuth } from '../../common/decorator/api-auth.decorator';
+import { PosPropertyCategoryService } from './pos-property-category.service';
+import { CreatePosPropertyCategoryDto } from './dto/create-pos-property-category.dto';
+import { QueryPosPropertyCategoryDto } from './dto/query-pos-property-category.dto';
+
+@ApiTags('Part of speech property categories')
+@ApiAuth()
+@UseGuards(AuthGuard, RolesGuard, PermissionGuard)
+@Controller('pos-property-categories')
+export class PosPropertyCategoryController {
+  constructor(private readonly posPropertyCategoryService: PosPropertyCategoryService) {}
+
+  @RequirePermission(PERMISSIONS.POS_PROPERTY_CATEGORIES.CREATE)
+  @Post()
+  create(@Body() dto: CreatePosPropertyCategoryDto) {
+    return this.posPropertyCategoryService.create(dto);
+  }
+
+  @Get()
+  findAll(@Query() query: QueryPosPropertyCategoryDto) {
+    return this.posPropertyCategoryService.findAll(query);
+  }
+
+  @Get(':partOfSpeechId/:propertyCategoryId')
+  findOne(
+    @Param('partOfSpeechId', ParseIntPipe) partOfSpeechId: number,
+    @Param('propertyCategoryId', ParseIntPipe) propertyCategoryId: number,
+  ) {
+    return this.posPropertyCategoryService.findOne(partOfSpeechId, propertyCategoryId);
+  }
+
+  @RequirePermission(PERMISSIONS.POS_PROPERTY_CATEGORIES.DELETE)
+  @Delete(':partOfSpeechId/:propertyCategoryId')
+  remove(
+    @Param('partOfSpeechId', ParseIntPipe) partOfSpeechId: number,
+    @Param('propertyCategoryId', ParseIntPipe) propertyCategoryId: number,
+  ) {
+    return this.posPropertyCategoryService.remove(partOfSpeechId, propertyCategoryId);
+  }
+}

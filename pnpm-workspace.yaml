@@ -1,0 +1,6 @@
+allowBuilds:
+  '@parcel/watcher': false
+  '@prisma/engines': false
+  '@scarf/scarf': false
+  bcrypt: false
+  prisma: false
