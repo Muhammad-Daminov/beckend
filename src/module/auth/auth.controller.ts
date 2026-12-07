@@ -1,18 +1,12 @@
 import { Body, Controller, Get, Post, Res, UseGuards } from '@nestjs/common';
-import {
-  
-  
-  
-  
-  ApiTags,
-  
-} from '@nestjs/swagger';
+import { ApiTags } from '@nestjs/swagger';
 import type { Response } from 'express';
 import { AuthService } from './auth.service';
 import { SignInDto } from './dto/sign-in.dto';
 import { RefreshToken } from '../../common/decorator/get-cookie.decorator';
 import { UserId } from '../../common/decorator/current-user.decorator';
 import { AuthGuard } from '../../common/guard/jwt-auth.guard';
+import { ApiAuth } from '../../common/decorator/api-auth.decorator';
 
 @ApiTags('Auth')
 @Controller('auth')
@@ -40,7 +34,8 @@ export class AuthController {
     return this.authService.signOut(refreshToken, res);
   }
 
-        @UseGuards(AuthGuard)
+  @ApiAuth()
+  @UseGuards(AuthGuard)
   @Get('me')
   me(@UserId() userId: number) {
     return this.authService.me(userId);

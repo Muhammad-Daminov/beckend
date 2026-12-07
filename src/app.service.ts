@@ -33,7 +33,10 @@ export class App {
         const config = new DocumentBuilder()
             .setTitle('6 oy exam')
             .setVersion('1.0')
-            .addCookieAuth('accessToken')
+            .addBearerAuth(
+                { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' },
+                'access-token',
+            )
             .build();
         const documentFactory = () => SwaggerModule.createDocument(app, config);
         SwaggerModule.setup('docs', app, documentFactory);

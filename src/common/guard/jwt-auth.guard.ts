@@ -11,7 +11,12 @@ import { IPayload } from '../interface/IPayload.interface';
 export class AuthGuard implements CanActivate {
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const req = context.switchToHttp().getRequest();
-    const accessToken = req.cookies?.accessToken;
+    const authorization = req.headers?.authorization;
+    const bearerToken =
+      typeof authorization === 'string'
+        ? authorization.match(/^Bearer\s+(.+)$/i)?.[1]
+        : undefined;
+    const accessToken = bearerToken ?? req.cookies?.accessToken;
     if (!accessToken) {
       throw new UnauthorizedException('Tizimga kirishda nosozlik');
     }

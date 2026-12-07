@@ -35,6 +35,7 @@ export class AuthService {
         id: user.id,
         username: user.username,
         roles: payload.roles,
+        accessToken,
       },
       201,
     );
@@ -61,6 +62,7 @@ export class AuthService {
         id: user.id,
         username: user.username,
         roles: payload.roles,
+        accessToken,
       },
       201,
     );

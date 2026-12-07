@@ -1,13 +1,13 @@
 import { applyDecorators } from '@nestjs/common';
 import {
-  ApiCookieAuth,
+  ApiBearerAuth,
   ApiForbiddenResponse,
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
 
 export const ApiAuth = () =>
   applyDecorators(
-    ApiCookieAuth('accessToken'),
+    ApiBearerAuth('access-token'),
     ApiUnauthorizedResponse({ description: "Access token yaroqsiz yoki yo'q" }),
     ApiForbiddenResponse({
       description:
