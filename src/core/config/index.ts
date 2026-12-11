@@ -1,8 +1,14 @@
 import 'dotenv/config';
 
+function requiredEnv(name: string): string {
+  const value = process.env[name]?.trim();
+  if (!value) throw new Error(`${name} is not configured in .env`);
+  return value;
+}
+
 export const env = {
   PORT: Number(process.env.PORT ?? 3000),
-  DATABASE_URL: process.env.DATABASE_URL!,
+  DATABASE_URL: requiredEnv('DATABASE_URL'),
   SUPERADMIN: {
     USERNAME: process.env.SUPERADMIN_USERNAME ?? 'superadmin',
     PASSWORD: process.env.SUPERADMIN_PASSWORD ?? 'superadmin123',
@@ -11,9 +17,9 @@ export const env = {
     PHONE: process.env.SUPERADMIN_PHONE ?? null,
   },
   TOKEN: {
-    ACCESS_KEY: process.env.ACCESS_TOKEN_KEY!,
+    ACCESS_KEY: requiredEnv('ACCESS_TOKEN_KEY'),
     ACCESS_TIME: process.env.ACCESS_TOKEN_TIME ?? '1d',
-    REFRESH_KEY: process.env.REFRESH_TOKEN_KEY!,
+    REFRESH_KEY: requiredEnv('REFRESH_TOKEN_KEY'),
     REFRESH_TIME: process.env.REFRESH_TOKEN_TIME ?? '7d',
   },
 };

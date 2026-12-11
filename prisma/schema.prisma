@@ -1,4 +1,3 @@
-
 generator client {
   provider     = "prisma-client"
   output       = "../generated/prisma"
@@ -8,7 +7,6 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
-
 
 enum Gender {
   male
@@ -28,8 +26,10 @@ model User {
   password     String   @db.VarChar(128)
   phoneNumber  String?  @map("phone_number") @db.VarChar(32)
 
-  roles       UserRole[]
-  permissions UserPermission[]
+  roles              UserRole[]
+  permissions        UserPermission[]
+  wordListCategories WordListCategory[]
+  wordLists          WordList[]
 
   @@map("users")
 }
@@ -90,7 +90,6 @@ model UserRole {
   @@id([userId, roleId])
   @@map("user_roles")
 }
-
 
 enum CefrLevel {
   a1
@@ -202,6 +201,7 @@ model Word {
   partOfSpeech   PartOfSpeech    @relation(fields: [partOfSpeechId], references: [id])
   meanings       Meaning[]
   pronunciations Pronunciation[]
+  wordListItems  WordListItem[]
 
   @@map("words")
 }
@@ -270,4 +270,50 @@ model Pronunciation {
   category PronunciationCategory @relation(fields: [categoryId], references: [id])
 
   @@map("pronunciations")
+}
+
+model WordListCategory {
+  id          Int      @id @default(autoincrement())
+  userId      Int      @map("user_id")
+  title       String   @db.VarChar(64)
+  description String?  @db.Text
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  user  User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lists WordList[]
+
+  @@unique([userId, title])
+  @@index([userId])
+  @@map("word_list_categories")
+}
+
+model WordList {
+  id          Int      @id @default(autoincrement())
+  userId      Int      @map("user_id")
+  categoryId  Int?     @map("category_id")
+  title       String   @db.VarChar(96)
+  description String?  @db.Text
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user     User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category WordListCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  items    WordListItem[]
+
+  @@index([userId])
+  @@index([categoryId])
+  @@map("word_lists")
+}
+
+model WordListItem {
+  wordListId Int      @map("word_list_id")
+  wordId     Int      @map("word_id")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  wordList WordList @relation(fields: [wordListId], references: [id], onDelete: Cascade)
+  word     Word     @relation(fields: [wordId], references: [id], onDelete: Cascade)
+
+  @@id([wordListId, wordId])
+  @@index([wordId])
+  @@map("word_list_items")
 }

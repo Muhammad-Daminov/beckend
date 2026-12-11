@@ -1,7 +1,9 @@
 import 'dotenv/config';
+import { join } from 'node:path';
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import cookieParser from 'cookie-parser';
+import express from 'express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 import { env } from './core/config';
@@ -27,6 +29,7 @@ export class App {
         app.useGlobalFilters(new PrismaExceptionFilter());
 
         app.use(cookieParser());
+        app.use(express.static(join(process.cwd(), 'frontend', 'public')));
 
         app.setGlobalPrefix(url)
 

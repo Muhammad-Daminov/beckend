@@ -67,13 +67,22 @@ export class WordService {
     const word = await this.db.word.findUnique({
       where: { id },
       include: {
-        dictionary: { select: { id: true, title: true } },
-        partOfSpeech: { select: { id: true, title: true } },
+        dictionary: {
+          include: { sourceLanguage: true, targetLanguage: true },
+        },
+        partOfSpeech: { include: { language: true } },
         meanings: {
           orderBy: { position: 'asc' },
-          include: { examples: true },
+          include: {
+            examples: true,
+            properties: {
+              include: {
+                property: { include: { category: true } },
+              },
+            },
+          },
         },
-        pronunciations: true,
+        pronunciations: { include: { category: true } },
       },
     });
     if (!word) {

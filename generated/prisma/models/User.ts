@@ -250,6 +250,8 @@ export type UserWhereInput = {
   phoneNumber?: Prisma.StringNullableFilter<"User"> | string | null
   roles?: Prisma.UserRoleListRelationFilter
   permissions?: Prisma.UserPermissionListRelationFilter
+  wordListCategories?: Prisma.WordListCategoryListRelationFilter
+  wordLists?: Prisma.WordListListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -264,6 +266,8 @@ export type UserOrderByWithRelationInput = {
   phoneNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   roles?: Prisma.UserRoleOrderByRelationAggregateInput
   permissions?: Prisma.UserPermissionOrderByRelationAggregateInput
+  wordListCategories?: Prisma.WordListCategoryOrderByRelationAggregateInput
+  wordLists?: Prisma.WordListOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -281,6 +285,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   phoneNumber?: Prisma.StringNullableFilter<"User"> | string | null
   roles?: Prisma.UserRoleListRelationFilter
   permissions?: Prisma.UserPermissionListRelationFilter
+  wordListCategories?: Prisma.WordListCategoryListRelationFilter
+  wordLists?: Prisma.WordListListRelationFilter
 }, "id" | "username">
 
 export type UserOrderByWithAggregationInput = {
@@ -326,6 +332,8 @@ export type UserCreateInput = {
   phoneNumber?: string | null
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   permissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
+  wordListCategories?: Prisma.WordListCategoryCreateNestedManyWithoutUserInput
+  wordLists?: Prisma.WordListCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -340,6 +348,8 @@ export type UserUncheckedCreateInput = {
   phoneNumber?: string | null
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   permissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
+  wordListCategories?: Prisma.WordListCategoryUncheckedCreateNestedManyWithoutUserInput
+  wordLists?: Prisma.WordListUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -353,6 +363,8 @@ export type UserUpdateInput = {
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   permissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
+  wordListCategories?: Prisma.WordListCategoryUpdateManyWithoutUserNestedInput
+  wordLists?: Prisma.WordListUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -367,6 +379,8 @@ export type UserUncheckedUpdateInput = {
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   permissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
+  wordListCategories?: Prisma.WordListCategoryUncheckedUpdateManyWithoutUserNestedInput
+  wordLists?: Prisma.WordListUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -505,6 +519,34 @@ export type UserUpdateOneRequiredWithoutRolesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRolesInput, Prisma.UserUpdateWithoutRolesInput>, Prisma.UserUncheckedUpdateWithoutRolesInput>
 }
 
+export type UserCreateNestedOneWithoutWordListCategoriesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWordListCategoriesInput, Prisma.UserUncheckedCreateWithoutWordListCategoriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWordListCategoriesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutWordListCategoriesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWordListCategoriesInput, Prisma.UserUncheckedCreateWithoutWordListCategoriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWordListCategoriesInput
+  upsert?: Prisma.UserUpsertWithoutWordListCategoriesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWordListCategoriesInput, Prisma.UserUpdateWithoutWordListCategoriesInput>, Prisma.UserUncheckedUpdateWithoutWordListCategoriesInput>
+}
+
+export type UserCreateNestedOneWithoutWordListsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWordListsInput, Prisma.UserUncheckedCreateWithoutWordListsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWordListsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutWordListsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWordListsInput, Prisma.UserUncheckedCreateWithoutWordListsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWordListsInput
+  upsert?: Prisma.UserUpsertWithoutWordListsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWordListsInput, Prisma.UserUpdateWithoutWordListsInput>, Prisma.UserUncheckedUpdateWithoutWordListsInput>
+}
+
 export type UserCreateWithoutPermissionsInput = {
   username: string
   firstName: string
@@ -515,6 +557,8 @@ export type UserCreateWithoutPermissionsInput = {
   password: string
   phoneNumber?: string | null
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  wordListCategories?: Prisma.WordListCategoryCreateNestedManyWithoutUserInput
+  wordLists?: Prisma.WordListCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPermissionsInput = {
@@ -528,6 +572,8 @@ export type UserUncheckedCreateWithoutPermissionsInput = {
   password: string
   phoneNumber?: string | null
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  wordListCategories?: Prisma.WordListCategoryUncheckedCreateNestedManyWithoutUserInput
+  wordLists?: Prisma.WordListUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPermissionsInput = {
@@ -556,6 +602,8 @@ export type UserUpdateWithoutPermissionsInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  wordListCategories?: Prisma.WordListCategoryUpdateManyWithoutUserNestedInput
+  wordLists?: Prisma.WordListUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPermissionsInput = {
@@ -569,6 +617,8 @@ export type UserUncheckedUpdateWithoutPermissionsInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  wordListCategories?: Prisma.WordListCategoryUncheckedUpdateManyWithoutUserNestedInput
+  wordLists?: Prisma.WordListUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRolesInput = {
@@ -581,6 +631,8 @@ export type UserCreateWithoutRolesInput = {
   password: string
   phoneNumber?: string | null
   permissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
+  wordListCategories?: Prisma.WordListCategoryCreateNestedManyWithoutUserInput
+  wordLists?: Prisma.WordListCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRolesInput = {
@@ -594,6 +646,8 @@ export type UserUncheckedCreateWithoutRolesInput = {
   password: string
   phoneNumber?: string | null
   permissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
+  wordListCategories?: Prisma.WordListCategoryUncheckedCreateNestedManyWithoutUserInput
+  wordLists?: Prisma.WordListUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRolesInput = {
@@ -622,6 +676,8 @@ export type UserUpdateWithoutRolesInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   permissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
+  wordListCategories?: Prisma.WordListCategoryUpdateManyWithoutUserNestedInput
+  wordLists?: Prisma.WordListUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRolesInput = {
@@ -635,6 +691,156 @@ export type UserUncheckedUpdateWithoutRolesInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   permissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
+  wordListCategories?: Prisma.WordListCategoryUncheckedUpdateManyWithoutUserNestedInput
+  wordLists?: Prisma.WordListUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutWordListCategoriesInput = {
+  username: string
+  firstName: string
+  lastName: string
+  profileImage?: string | null
+  gender: $Enums.Gender
+  birthDate: Date | string
+  password: string
+  phoneNumber?: string | null
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  permissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
+  wordLists?: Prisma.WordListCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutWordListCategoriesInput = {
+  id?: number
+  username: string
+  firstName: string
+  lastName: string
+  profileImage?: string | null
+  gender: $Enums.Gender
+  birthDate: Date | string
+  password: string
+  phoneNumber?: string | null
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  permissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
+  wordLists?: Prisma.WordListUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutWordListCategoriesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWordListCategoriesInput, Prisma.UserUncheckedCreateWithoutWordListCategoriesInput>
+}
+
+export type UserUpsertWithoutWordListCategoriesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWordListCategoriesInput, Prisma.UserUncheckedUpdateWithoutWordListCategoriesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWordListCategoriesInput, Prisma.UserUncheckedCreateWithoutWordListCategoriesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWordListCategoriesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWordListCategoriesInput, Prisma.UserUncheckedUpdateWithoutWordListCategoriesInput>
+}
+
+export type UserUpdateWithoutWordListCategoriesInput = {
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  profileImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  birthDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  permissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
+  wordLists?: Prisma.WordListUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWordListCategoriesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  profileImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  birthDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  permissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
+  wordLists?: Prisma.WordListUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutWordListsInput = {
+  username: string
+  firstName: string
+  lastName: string
+  profileImage?: string | null
+  gender: $Enums.Gender
+  birthDate: Date | string
+  password: string
+  phoneNumber?: string | null
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  permissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
+  wordListCategories?: Prisma.WordListCategoryCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutWordListsInput = {
+  id?: number
+  username: string
+  firstName: string
+  lastName: string
+  profileImage?: string | null
+  gender: $Enums.Gender
+  birthDate: Date | string
+  password: string
+  phoneNumber?: string | null
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  permissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
+  wordListCategories?: Prisma.WordListCategoryUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutWordListsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWordListsInput, Prisma.UserUncheckedCreateWithoutWordListsInput>
+}
+
+export type UserUpsertWithoutWordListsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWordListsInput, Prisma.UserUncheckedUpdateWithoutWordListsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWordListsInput, Prisma.UserUncheckedCreateWithoutWordListsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWordListsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWordListsInput, Prisma.UserUncheckedUpdateWithoutWordListsInput>
+}
+
+export type UserUpdateWithoutWordListsInput = {
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  profileImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  birthDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  permissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
+  wordListCategories?: Prisma.WordListCategoryUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWordListsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  profileImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  birthDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  permissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
+  wordListCategories?: Prisma.WordListCategoryUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -645,11 +851,15 @@ export type UserUncheckedUpdateWithoutRolesInput = {
 export type UserCountOutputType = {
   roles: number
   permissions: number
+  wordListCategories: number
+  wordLists: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   roles?: boolean | UserCountOutputTypeCountRolesArgs
   permissions?: boolean | UserCountOutputTypeCountPermissionsArgs
+  wordListCategories?: boolean | UserCountOutputTypeCountWordListCategoriesArgs
+  wordLists?: boolean | UserCountOutputTypeCountWordListsArgs
 }
 
 /**
@@ -676,6 +886,20 @@ export type UserCountOutputTypeCountPermissionsArgs<ExtArgs extends runtime.Type
   where?: Prisma.UserPermissionWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWordListCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WordListCategoryWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWordListsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WordListWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -689,6 +913,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   phoneNumber?: boolean
   roles?: boolean | Prisma.User$rolesArgs<ExtArgs>
   permissions?: boolean | Prisma.User$permissionsArgs<ExtArgs>
+  wordListCategories?: boolean | Prisma.User$wordListCategoriesArgs<ExtArgs>
+  wordLists?: boolean | Prisma.User$wordListsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -732,6 +958,8 @@ export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = run
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   roles?: boolean | Prisma.User$rolesArgs<ExtArgs>
   permissions?: boolean | Prisma.User$permissionsArgs<ExtArgs>
+  wordListCategories?: boolean | Prisma.User$wordListCategoriesArgs<ExtArgs>
+  wordLists?: boolean | Prisma.User$wordListsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -742,6 +970,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     roles: Prisma.$UserRolePayload<ExtArgs>[]
     permissions: Prisma.$UserPermissionPayload<ExtArgs>[]
+    wordListCategories: Prisma.$WordListCategoryPayload<ExtArgs>[]
+    wordLists: Prisma.$WordListPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1149,6 +1379,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   roles<T extends Prisma.User$rolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$rolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   permissions<T extends Prisma.User$permissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$permissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  wordListCategories<T extends Prisma.User$wordListCategoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$wordListCategoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WordListCategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  wordLists<T extends Prisma.User$wordListsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$wordListsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WordListPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1625,6 +1857,54 @@ export type User$permissionsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.UserPermissionScalarFieldEnum | Prisma.UserPermissionScalarFieldEnum[]
+}
+
+/**
+ * User.wordListCategories
+ */
+export type User$wordListCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WordListCategory
+   */
+  select?: Prisma.WordListCategorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WordListCategory
+   */
+  omit?: Prisma.WordListCategoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WordListCategoryInclude<ExtArgs> | null
+  where?: Prisma.WordListCategoryWhereInput
+  orderBy?: Prisma.WordListCategoryOrderByWithRelationInput | Prisma.WordListCategoryOrderByWithRelationInput[]
+  cursor?: Prisma.WordListCategoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WordListCategoryScalarFieldEnum | Prisma.WordListCategoryScalarFieldEnum[]
+}
+
+/**
+ * User.wordLists
+ */
+export type User$wordListsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WordList
+   */
+  select?: Prisma.WordListSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WordList
+   */
+  omit?: Prisma.WordListOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WordListInclude<ExtArgs> | null
+  where?: Prisma.WordListWhereInput
+  orderBy?: Prisma.WordListOrderByWithRelationInput | Prisma.WordListOrderByWithRelationInput[]
+  cursor?: Prisma.WordListWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WordListScalarFieldEnum | Prisma.WordListScalarFieldEnum[]
 }
 
 /**

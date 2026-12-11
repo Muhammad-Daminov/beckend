@@ -228,6 +228,7 @@ export type WordWhereInput = {
   partOfSpeech?: Prisma.XOR<Prisma.PartOfSpeechScalarRelationFilter, Prisma.PartOfSpeechWhereInput>
   meanings?: Prisma.MeaningListRelationFilter
   pronunciations?: Prisma.PronunciationListRelationFilter
+  wordListItems?: Prisma.WordListItemListRelationFilter
 }
 
 export type WordOrderByWithRelationInput = {
@@ -240,6 +241,7 @@ export type WordOrderByWithRelationInput = {
   partOfSpeech?: Prisma.PartOfSpeechOrderByWithRelationInput
   meanings?: Prisma.MeaningOrderByRelationAggregateInput
   pronunciations?: Prisma.PronunciationOrderByRelationAggregateInput
+  wordListItems?: Prisma.WordListItemOrderByRelationAggregateInput
 }
 
 export type WordWhereUniqueInput = Prisma.AtLeast<{
@@ -255,6 +257,7 @@ export type WordWhereUniqueInput = Prisma.AtLeast<{
   partOfSpeech?: Prisma.XOR<Prisma.PartOfSpeechScalarRelationFilter, Prisma.PartOfSpeechWhereInput>
   meanings?: Prisma.MeaningListRelationFilter
   pronunciations?: Prisma.PronunciationListRelationFilter
+  wordListItems?: Prisma.WordListItemListRelationFilter
 }, "id">
 
 export type WordOrderByWithAggregationInput = {
@@ -288,6 +291,7 @@ export type WordCreateInput = {
   partOfSpeech: Prisma.PartOfSpeechCreateNestedOneWithoutWordsInput
   meanings?: Prisma.MeaningCreateNestedManyWithoutWordInput
   pronunciations?: Prisma.PronunciationCreateNestedManyWithoutWordInput
+  wordListItems?: Prisma.WordListItemCreateNestedManyWithoutWordInput
 }
 
 export type WordUncheckedCreateInput = {
@@ -298,6 +302,7 @@ export type WordUncheckedCreateInput = {
   normalizedValue: string
   meanings?: Prisma.MeaningUncheckedCreateNestedManyWithoutWordInput
   pronunciations?: Prisma.PronunciationUncheckedCreateNestedManyWithoutWordInput
+  wordListItems?: Prisma.WordListItemUncheckedCreateNestedManyWithoutWordInput
 }
 
 export type WordUpdateInput = {
@@ -307,6 +312,7 @@ export type WordUpdateInput = {
   partOfSpeech?: Prisma.PartOfSpeechUpdateOneRequiredWithoutWordsNestedInput
   meanings?: Prisma.MeaningUpdateManyWithoutWordNestedInput
   pronunciations?: Prisma.PronunciationUpdateManyWithoutWordNestedInput
+  wordListItems?: Prisma.WordListItemUpdateManyWithoutWordNestedInput
 }
 
 export type WordUncheckedUpdateInput = {
@@ -317,6 +323,7 @@ export type WordUncheckedUpdateInput = {
   normalizedValue?: Prisma.StringFieldUpdateOperationsInput | string
   meanings?: Prisma.MeaningUncheckedUpdateManyWithoutWordNestedInput
   pronunciations?: Prisma.PronunciationUncheckedUpdateManyWithoutWordNestedInput
+  wordListItems?: Prisma.WordListItemUncheckedUpdateManyWithoutWordNestedInput
 }
 
 export type WordCreateManyInput = {
@@ -503,12 +510,27 @@ export type WordUpdateOneRequiredWithoutPronunciationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.WordUpdateToOneWithWhereWithoutPronunciationsInput, Prisma.WordUpdateWithoutPronunciationsInput>, Prisma.WordUncheckedUpdateWithoutPronunciationsInput>
 }
 
+export type WordCreateNestedOneWithoutWordListItemsInput = {
+  create?: Prisma.XOR<Prisma.WordCreateWithoutWordListItemsInput, Prisma.WordUncheckedCreateWithoutWordListItemsInput>
+  connectOrCreate?: Prisma.WordCreateOrConnectWithoutWordListItemsInput
+  connect?: Prisma.WordWhereUniqueInput
+}
+
+export type WordUpdateOneRequiredWithoutWordListItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.WordCreateWithoutWordListItemsInput, Prisma.WordUncheckedCreateWithoutWordListItemsInput>
+  connectOrCreate?: Prisma.WordCreateOrConnectWithoutWordListItemsInput
+  upsert?: Prisma.WordUpsertWithoutWordListItemsInput
+  connect?: Prisma.WordWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WordUpdateToOneWithWhereWithoutWordListItemsInput, Prisma.WordUpdateWithoutWordListItemsInput>, Prisma.WordUncheckedUpdateWithoutWordListItemsInput>
+}
+
 export type WordCreateWithoutPartOfSpeechInput = {
   value: string
   normalizedValue: string
   dictionary: Prisma.DictionaryCreateNestedOneWithoutWordsInput
   meanings?: Prisma.MeaningCreateNestedManyWithoutWordInput
   pronunciations?: Prisma.PronunciationCreateNestedManyWithoutWordInput
+  wordListItems?: Prisma.WordListItemCreateNestedManyWithoutWordInput
 }
 
 export type WordUncheckedCreateWithoutPartOfSpeechInput = {
@@ -518,6 +540,7 @@ export type WordUncheckedCreateWithoutPartOfSpeechInput = {
   normalizedValue: string
   meanings?: Prisma.MeaningUncheckedCreateNestedManyWithoutWordInput
   pronunciations?: Prisma.PronunciationUncheckedCreateNestedManyWithoutWordInput
+  wordListItems?: Prisma.WordListItemUncheckedCreateNestedManyWithoutWordInput
 }
 
 export type WordCreateOrConnectWithoutPartOfSpeechInput = {
@@ -563,6 +586,7 @@ export type WordCreateWithoutDictionaryInput = {
   partOfSpeech: Prisma.PartOfSpeechCreateNestedOneWithoutWordsInput
   meanings?: Prisma.MeaningCreateNestedManyWithoutWordInput
   pronunciations?: Prisma.PronunciationCreateNestedManyWithoutWordInput
+  wordListItems?: Prisma.WordListItemCreateNestedManyWithoutWordInput
 }
 
 export type WordUncheckedCreateWithoutDictionaryInput = {
@@ -572,6 +596,7 @@ export type WordUncheckedCreateWithoutDictionaryInput = {
   normalizedValue: string
   meanings?: Prisma.MeaningUncheckedCreateNestedManyWithoutWordInput
   pronunciations?: Prisma.PronunciationUncheckedCreateNestedManyWithoutWordInput
+  wordListItems?: Prisma.WordListItemUncheckedCreateNestedManyWithoutWordInput
 }
 
 export type WordCreateOrConnectWithoutDictionaryInput = {
@@ -606,6 +631,7 @@ export type WordCreateWithoutMeaningsInput = {
   dictionary: Prisma.DictionaryCreateNestedOneWithoutWordsInput
   partOfSpeech: Prisma.PartOfSpeechCreateNestedOneWithoutWordsInput
   pronunciations?: Prisma.PronunciationCreateNestedManyWithoutWordInput
+  wordListItems?: Prisma.WordListItemCreateNestedManyWithoutWordInput
 }
 
 export type WordUncheckedCreateWithoutMeaningsInput = {
@@ -615,6 +641,7 @@ export type WordUncheckedCreateWithoutMeaningsInput = {
   value: string
   normalizedValue: string
   pronunciations?: Prisma.PronunciationUncheckedCreateNestedManyWithoutWordInput
+  wordListItems?: Prisma.WordListItemUncheckedCreateNestedManyWithoutWordInput
 }
 
 export type WordCreateOrConnectWithoutMeaningsInput = {
@@ -639,6 +666,7 @@ export type WordUpdateWithoutMeaningsInput = {
   dictionary?: Prisma.DictionaryUpdateOneRequiredWithoutWordsNestedInput
   partOfSpeech?: Prisma.PartOfSpeechUpdateOneRequiredWithoutWordsNestedInput
   pronunciations?: Prisma.PronunciationUpdateManyWithoutWordNestedInput
+  wordListItems?: Prisma.WordListItemUpdateManyWithoutWordNestedInput
 }
 
 export type WordUncheckedUpdateWithoutMeaningsInput = {
@@ -648,6 +676,7 @@ export type WordUncheckedUpdateWithoutMeaningsInput = {
   value?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedValue?: Prisma.StringFieldUpdateOperationsInput | string
   pronunciations?: Prisma.PronunciationUncheckedUpdateManyWithoutWordNestedInput
+  wordListItems?: Prisma.WordListItemUncheckedUpdateManyWithoutWordNestedInput
 }
 
 export type WordCreateWithoutPronunciationsInput = {
@@ -656,6 +685,7 @@ export type WordCreateWithoutPronunciationsInput = {
   dictionary: Prisma.DictionaryCreateNestedOneWithoutWordsInput
   partOfSpeech: Prisma.PartOfSpeechCreateNestedOneWithoutWordsInput
   meanings?: Prisma.MeaningCreateNestedManyWithoutWordInput
+  wordListItems?: Prisma.WordListItemCreateNestedManyWithoutWordInput
 }
 
 export type WordUncheckedCreateWithoutPronunciationsInput = {
@@ -665,6 +695,7 @@ export type WordUncheckedCreateWithoutPronunciationsInput = {
   value: string
   normalizedValue: string
   meanings?: Prisma.MeaningUncheckedCreateNestedManyWithoutWordInput
+  wordListItems?: Prisma.WordListItemUncheckedCreateNestedManyWithoutWordInput
 }
 
 export type WordCreateOrConnectWithoutPronunciationsInput = {
@@ -689,6 +720,7 @@ export type WordUpdateWithoutPronunciationsInput = {
   dictionary?: Prisma.DictionaryUpdateOneRequiredWithoutWordsNestedInput
   partOfSpeech?: Prisma.PartOfSpeechUpdateOneRequiredWithoutWordsNestedInput
   meanings?: Prisma.MeaningUpdateManyWithoutWordNestedInput
+  wordListItems?: Prisma.WordListItemUpdateManyWithoutWordNestedInput
 }
 
 export type WordUncheckedUpdateWithoutPronunciationsInput = {
@@ -698,6 +730,61 @@ export type WordUncheckedUpdateWithoutPronunciationsInput = {
   value?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedValue?: Prisma.StringFieldUpdateOperationsInput | string
   meanings?: Prisma.MeaningUncheckedUpdateManyWithoutWordNestedInput
+  wordListItems?: Prisma.WordListItemUncheckedUpdateManyWithoutWordNestedInput
+}
+
+export type WordCreateWithoutWordListItemsInput = {
+  value: string
+  normalizedValue: string
+  dictionary: Prisma.DictionaryCreateNestedOneWithoutWordsInput
+  partOfSpeech: Prisma.PartOfSpeechCreateNestedOneWithoutWordsInput
+  meanings?: Prisma.MeaningCreateNestedManyWithoutWordInput
+  pronunciations?: Prisma.PronunciationCreateNestedManyWithoutWordInput
+}
+
+export type WordUncheckedCreateWithoutWordListItemsInput = {
+  id?: number
+  dictionaryId: number
+  partOfSpeechId: number
+  value: string
+  normalizedValue: string
+  meanings?: Prisma.MeaningUncheckedCreateNestedManyWithoutWordInput
+  pronunciations?: Prisma.PronunciationUncheckedCreateNestedManyWithoutWordInput
+}
+
+export type WordCreateOrConnectWithoutWordListItemsInput = {
+  where: Prisma.WordWhereUniqueInput
+  create: Prisma.XOR<Prisma.WordCreateWithoutWordListItemsInput, Prisma.WordUncheckedCreateWithoutWordListItemsInput>
+}
+
+export type WordUpsertWithoutWordListItemsInput = {
+  update: Prisma.XOR<Prisma.WordUpdateWithoutWordListItemsInput, Prisma.WordUncheckedUpdateWithoutWordListItemsInput>
+  create: Prisma.XOR<Prisma.WordCreateWithoutWordListItemsInput, Prisma.WordUncheckedCreateWithoutWordListItemsInput>
+  where?: Prisma.WordWhereInput
+}
+
+export type WordUpdateToOneWithWhereWithoutWordListItemsInput = {
+  where?: Prisma.WordWhereInput
+  data: Prisma.XOR<Prisma.WordUpdateWithoutWordListItemsInput, Prisma.WordUncheckedUpdateWithoutWordListItemsInput>
+}
+
+export type WordUpdateWithoutWordListItemsInput = {
+  value?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedValue?: Prisma.StringFieldUpdateOperationsInput | string
+  dictionary?: Prisma.DictionaryUpdateOneRequiredWithoutWordsNestedInput
+  partOfSpeech?: Prisma.PartOfSpeechUpdateOneRequiredWithoutWordsNestedInput
+  meanings?: Prisma.MeaningUpdateManyWithoutWordNestedInput
+  pronunciations?: Prisma.PronunciationUpdateManyWithoutWordNestedInput
+}
+
+export type WordUncheckedUpdateWithoutWordListItemsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  dictionaryId?: Prisma.IntFieldUpdateOperationsInput | number
+  partOfSpeechId?: Prisma.IntFieldUpdateOperationsInput | number
+  value?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedValue?: Prisma.StringFieldUpdateOperationsInput | string
+  meanings?: Prisma.MeaningUncheckedUpdateManyWithoutWordNestedInput
+  pronunciations?: Prisma.PronunciationUncheckedUpdateManyWithoutWordNestedInput
 }
 
 export type WordCreateManyPartOfSpeechInput = {
@@ -713,6 +800,7 @@ export type WordUpdateWithoutPartOfSpeechInput = {
   dictionary?: Prisma.DictionaryUpdateOneRequiredWithoutWordsNestedInput
   meanings?: Prisma.MeaningUpdateManyWithoutWordNestedInput
   pronunciations?: Prisma.PronunciationUpdateManyWithoutWordNestedInput
+  wordListItems?: Prisma.WordListItemUpdateManyWithoutWordNestedInput
 }
 
 export type WordUncheckedUpdateWithoutPartOfSpeechInput = {
@@ -722,6 +810,7 @@ export type WordUncheckedUpdateWithoutPartOfSpeechInput = {
   normalizedValue?: Prisma.StringFieldUpdateOperationsInput | string
   meanings?: Prisma.MeaningUncheckedUpdateManyWithoutWordNestedInput
   pronunciations?: Prisma.PronunciationUncheckedUpdateManyWithoutWordNestedInput
+  wordListItems?: Prisma.WordListItemUncheckedUpdateManyWithoutWordNestedInput
 }
 
 export type WordUncheckedUpdateManyWithoutPartOfSpeechInput = {
@@ -744,6 +833,7 @@ export type WordUpdateWithoutDictionaryInput = {
   partOfSpeech?: Prisma.PartOfSpeechUpdateOneRequiredWithoutWordsNestedInput
   meanings?: Prisma.MeaningUpdateManyWithoutWordNestedInput
   pronunciations?: Prisma.PronunciationUpdateManyWithoutWordNestedInput
+  wordListItems?: Prisma.WordListItemUpdateManyWithoutWordNestedInput
 }
 
 export type WordUncheckedUpdateWithoutDictionaryInput = {
@@ -753,6 +843,7 @@ export type WordUncheckedUpdateWithoutDictionaryInput = {
   normalizedValue?: Prisma.StringFieldUpdateOperationsInput | string
   meanings?: Prisma.MeaningUncheckedUpdateManyWithoutWordNestedInput
   pronunciations?: Prisma.PronunciationUncheckedUpdateManyWithoutWordNestedInput
+  wordListItems?: Prisma.WordListItemUncheckedUpdateManyWithoutWordNestedInput
 }
 
 export type WordUncheckedUpdateManyWithoutDictionaryInput = {
@@ -770,11 +861,13 @@ export type WordUncheckedUpdateManyWithoutDictionaryInput = {
 export type WordCountOutputType = {
   meanings: number
   pronunciations: number
+  wordListItems: number
 }
 
 export type WordCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   meanings?: boolean | WordCountOutputTypeCountMeaningsArgs
   pronunciations?: boolean | WordCountOutputTypeCountPronunciationsArgs
+  wordListItems?: boolean | WordCountOutputTypeCountWordListItemsArgs
 }
 
 /**
@@ -801,6 +894,13 @@ export type WordCountOutputTypeCountPronunciationsArgs<ExtArgs extends runtime.T
   where?: Prisma.PronunciationWhereInput
 }
 
+/**
+ * WordCountOutputType without action
+ */
+export type WordCountOutputTypeCountWordListItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WordListItemWhereInput
+}
+
 
 export type WordSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -812,6 +912,7 @@ export type WordSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   partOfSpeech?: boolean | Prisma.PartOfSpeechDefaultArgs<ExtArgs>
   meanings?: boolean | Prisma.Word$meaningsArgs<ExtArgs>
   pronunciations?: boolean | Prisma.Word$pronunciationsArgs<ExtArgs>
+  wordListItems?: boolean | Prisma.Word$wordListItemsArgs<ExtArgs>
   _count?: boolean | Prisma.WordCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["word"]>
 
@@ -849,6 +950,7 @@ export type WordInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   partOfSpeech?: boolean | Prisma.PartOfSpeechDefaultArgs<ExtArgs>
   meanings?: boolean | Prisma.Word$meaningsArgs<ExtArgs>
   pronunciations?: boolean | Prisma.Word$pronunciationsArgs<ExtArgs>
+  wordListItems?: boolean | Prisma.Word$wordListItemsArgs<ExtArgs>
   _count?: boolean | Prisma.WordCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type WordIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -867,6 +969,7 @@ export type $WordPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     partOfSpeech: Prisma.$PartOfSpeechPayload<ExtArgs>
     meanings: Prisma.$MeaningPayload<ExtArgs>[]
     pronunciations: Prisma.$PronunciationPayload<ExtArgs>[]
+    wordListItems: Prisma.$WordListItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1272,6 +1375,7 @@ export interface Prisma__WordClient<T, Null = never, ExtArgs extends runtime.Typ
   partOfSpeech<T extends Prisma.PartOfSpeechDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PartOfSpeechDefaultArgs<ExtArgs>>): Prisma.Prisma__PartOfSpeechClient<runtime.Types.Result.GetResult<Prisma.$PartOfSpeechPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   meanings<T extends Prisma.Word$meaningsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Word$meaningsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MeaningPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   pronunciations<T extends Prisma.Word$pronunciationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Word$pronunciationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PronunciationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  wordListItems<T extends Prisma.Word$wordListItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Word$wordListItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WordListItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1752,6 +1856,30 @@ export type Word$pronunciationsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.PronunciationScalarFieldEnum | Prisma.PronunciationScalarFieldEnum[]
+}
+
+/**
+ * Word.wordListItems
+ */
+export type Word$wordListItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WordListItem
+   */
+  select?: Prisma.WordListItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WordListItem
+   */
+  omit?: Prisma.WordListItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WordListItemInclude<ExtArgs> | null
+  where?: Prisma.WordListItemWhereInput
+  orderBy?: Prisma.WordListItemOrderByWithRelationInput | Prisma.WordListItemOrderByWithRelationInput[]
+  cursor?: Prisma.WordListItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WordListItemScalarFieldEnum | Prisma.WordListItemScalarFieldEnum[]
 }
 
 /**

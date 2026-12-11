@@ -21,6 +21,7 @@ import { PronunciationCategoryModule } from './module/pronunciation-category/pro
 import { PronunciationModule } from './module/pronunciation/pronunciation.module';
 import { APP_GUARD } from '@nestjs/core';
 import { AuthGuard } from './common/guard/jwt-auth.guard';
+import { WordListModule } from './module/word-list/word-list.module';
 
 @Module({
   imports: [
@@ -44,6 +45,7 @@ import { AuthGuard } from './common/guard/jwt-auth.guard';
     ExampleModule,
     PronunciationCategoryModule,
     PronunciationModule,
+    WordListModule,
   ],
   providers: [
   ]

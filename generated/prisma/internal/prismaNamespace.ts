@@ -414,7 +414,10 @@ export const ModelName = {
   MeaningProperty: 'MeaningProperty',
   Example: 'Example',
   PronunciationCategory: 'PronunciationCategory',
-  Pronunciation: 'Pronunciation'
+  Pronunciation: 'Pronunciation',
+  WordListCategory: 'WordListCategory',
+  WordList: 'WordList',
+  WordListItem: 'WordListItem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -430,7 +433,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "role" | "permission" | "rolePermission" | "userPermission" | "userRole" | "language" | "partOfSpeech" | "propertyCategory" | "partOfSpeechPropertyCategory" | "property" | "dictionary" | "word" | "meaning" | "meaningProperty" | "example" | "pronunciationCategory" | "pronunciation"
+    modelProps: "user" | "role" | "permission" | "rolePermission" | "userPermission" | "userRole" | "language" | "partOfSpeech" | "propertyCategory" | "partOfSpeechPropertyCategory" | "property" | "dictionary" | "word" | "meaning" | "meaningProperty" | "example" | "pronunciationCategory" | "pronunciation" | "wordListCategory" | "wordList" | "wordListItem"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1766,6 +1769,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    WordListCategory: {
+      payload: Prisma.$WordListCategoryPayload<ExtArgs>
+      fields: Prisma.WordListCategoryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WordListCategoryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListCategoryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WordListCategoryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListCategoryPayload>
+        }
+        findFirst: {
+          args: Prisma.WordListCategoryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListCategoryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WordListCategoryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListCategoryPayload>
+        }
+        findMany: {
+          args: Prisma.WordListCategoryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListCategoryPayload>[]
+        }
+        create: {
+          args: Prisma.WordListCategoryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListCategoryPayload>
+        }
+        createMany: {
+          args: Prisma.WordListCategoryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WordListCategoryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListCategoryPayload>[]
+        }
+        delete: {
+          args: Prisma.WordListCategoryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListCategoryPayload>
+        }
+        update: {
+          args: Prisma.WordListCategoryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListCategoryPayload>
+        }
+        deleteMany: {
+          args: Prisma.WordListCategoryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WordListCategoryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WordListCategoryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListCategoryPayload>[]
+        }
+        upsert: {
+          args: Prisma.WordListCategoryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListCategoryPayload>
+        }
+        aggregate: {
+          args: Prisma.WordListCategoryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWordListCategory>
+        }
+        groupBy: {
+          args: Prisma.WordListCategoryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WordListCategoryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WordListCategoryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WordListCategoryCountAggregateOutputType> | number
+        }
+      }
+    }
+    WordList: {
+      payload: Prisma.$WordListPayload<ExtArgs>
+      fields: Prisma.WordListFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WordListFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WordListFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListPayload>
+        }
+        findFirst: {
+          args: Prisma.WordListFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WordListFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListPayload>
+        }
+        findMany: {
+          args: Prisma.WordListFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListPayload>[]
+        }
+        create: {
+          args: Prisma.WordListCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListPayload>
+        }
+        createMany: {
+          args: Prisma.WordListCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WordListCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListPayload>[]
+        }
+        delete: {
+          args: Prisma.WordListDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListPayload>
+        }
+        update: {
+          args: Prisma.WordListUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListPayload>
+        }
+        deleteMany: {
+          args: Prisma.WordListDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WordListUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WordListUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListPayload>[]
+        }
+        upsert: {
+          args: Prisma.WordListUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListPayload>
+        }
+        aggregate: {
+          args: Prisma.WordListAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWordList>
+        }
+        groupBy: {
+          args: Prisma.WordListGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WordListGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WordListCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WordListCountAggregateOutputType> | number
+        }
+      }
+    }
+    WordListItem: {
+      payload: Prisma.$WordListItemPayload<ExtArgs>
+      fields: Prisma.WordListItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WordListItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WordListItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListItemPayload>
+        }
+        findFirst: {
+          args: Prisma.WordListItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WordListItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListItemPayload>
+        }
+        findMany: {
+          args: Prisma.WordListItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListItemPayload>[]
+        }
+        create: {
+          args: Prisma.WordListItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListItemPayload>
+        }
+        createMany: {
+          args: Prisma.WordListItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WordListItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListItemPayload>[]
+        }
+        delete: {
+          args: Prisma.WordListItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListItemPayload>
+        }
+        update: {
+          args: Prisma.WordListItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.WordListItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WordListItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WordListItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.WordListItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WordListItemPayload>
+        }
+        aggregate: {
+          args: Prisma.WordListItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWordListItem>
+        }
+        groupBy: {
+          args: Prisma.WordListItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WordListItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WordListItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WordListItemCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1994,6 +2219,39 @@ export const PronunciationScalarFieldEnum = {
 } as const
 
 export type PronunciationScalarFieldEnum = (typeof PronunciationScalarFieldEnum)[keyof typeof PronunciationScalarFieldEnum]
+
+
+export const WordListCategoryScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  title: 'title',
+  description: 'description',
+  createdAt: 'createdAt'
+} as const
+
+export type WordListCategoryScalarFieldEnum = (typeof WordListCategoryScalarFieldEnum)[keyof typeof WordListCategoryScalarFieldEnum]
+
+
+export const WordListScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  categoryId: 'categoryId',
+  title: 'title',
+  description: 'description',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WordListScalarFieldEnum = (typeof WordListScalarFieldEnum)[keyof typeof WordListScalarFieldEnum]
+
+
+export const WordListItemScalarFieldEnum = {
+  wordListId: 'wordListId',
+  wordId: 'wordId',
+  createdAt: 'createdAt'
+} as const
+
+export type WordListItemScalarFieldEnum = (typeof WordListItemScalarFieldEnum)[keyof typeof WordListItemScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2285,6 +2543,9 @@ export type GlobalOmitConfig = {
   example?: Prisma.ExampleOmit
   pronunciationCategory?: Prisma.PronunciationCategoryOmit
   pronunciation?: Prisma.PronunciationOmit
+  wordListCategory?: Prisma.WordListCategoryOmit
+  wordList?: Prisma.WordListOmit
+  wordListItem?: Prisma.WordListItemOmit
 }
 
 /* Types for Logging */

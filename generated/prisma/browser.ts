@@ -107,3 +107,18 @@ export type PronunciationCategory = Prisma.PronunciationCategoryModel
  * 
  */
 export type Pronunciation = Prisma.PronunciationModel
+/**
+ * Model WordListCategory
+ * 
+ */
+export type WordListCategory = Prisma.WordListCategoryModel
+/**
+ * Model WordList
+ * 
+ */
+export type WordList = Prisma.WordListModel
+/**
+ * Model WordListItem
+ * 
+ */
+export type WordListItem = Prisma.WordListItemModel
